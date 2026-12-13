@@ -1,0 +1,51 @@
+{
+  "name": "sb-gold-pro",
+  "version": "16.0.0",
+  "description": "SB Gold Pro - Fulfilment Console",
+  "main": "main.js",
+  "author": "SB Gold",
+  "scripts": {
+    "setup": "node setup-libs.js",
+    "start": "electron .",
+    "build": "electron-builder --publish never",
+    "release": "electron-builder --publish always"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.sbgold.pro",
+    "productName": "SB Gold Pro",
+    "files": [
+      "main.js",
+      "preload.js",
+      "backup.js",
+      "live.js",
+      "index.html",
+      "license-config.js",
+      "icon.ico",
+      "libs/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "SB-Gold-Pro-Setup.exe"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "boffey1986-cloud",
+        "repo": "sbgold-releases",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.4"
+  }
+}
