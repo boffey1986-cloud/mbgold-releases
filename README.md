@@ -1,2 +1,2 @@
-# sbgold-releases
-SB Gold Pro
+# mbgold-releases
+MB Gold Pro
